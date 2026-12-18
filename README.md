@@ -339,5 +339,4 @@ volumes:
 ### /findings
 ![/findings](assets/findings_1.png)
 
-#   O p e n V A S - D a s h b o a r d  
- 
+
