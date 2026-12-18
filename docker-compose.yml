@@ -1,0 +1,31 @@
+services:
+  openvas-dashboard:
+    build:
+      context: ../openvas-dashboard
+    container_name: openvas-dashboard
+    restart: unless-stopped
+    volumes:
+      - greenbone_gvmd_socket:/run/gvmd:ro
+      - dashboard_data_vol:/app/data
+    environment:
+      GVMD_SOCKET_PATH: /run/gvmd/gvmd.sock
+      DATABASE_URL: sqlite:////app/data/dashboard.db
+      DASHBOARD_HOST: 0.0.0.0
+      DASHBOARD_PORT: 8080
+
+      GVMD_USERNAME_SECRET_NAME: GVMD_USERNAME
+      GVMD_PASSWORD_SECRET_NAME: GVMD_PASSWORD
+      GVMD_USERNAME: ${GVMD_USERNAME:?GVMD_USERNAME is required}
+      GVMD_PASSWORD: ${GVMD_PASSWORD:?GVMD_PASSWORD is required}
+    ports:
+      - "127.0.0.1:8080:8080"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  dashboard_data_vol:
+  greenbone_gvmd_socket:
+    external: true
+    name: greenbone-community-edition_gvmd_socket_vol

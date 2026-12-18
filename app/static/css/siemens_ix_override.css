@@ -1,0 +1,147 @@
+:root {
+  color-scheme: dark;
+  --bg: #000028;
+  --background: #000028;
+  --panel: #23233c;
+  --panel-alt: #2d2d46;
+  --text: #f3f3f8;
+  --muted: #b6b6c6;
+  --border: #53536b;
+  --accent: #00cccc;
+  --critical: #ff7280;
+  --high: #ffb368;
+  --medium: #ffdc66;
+  --low: #72c7ff;
+}
+body {
+  background-color: var(--bg);
+  background-image: none;
+  color: var(--text);
+}
+a { color: var(--accent); }
+.page-title { color: var(--text); text-shadow: none; }
+.page-kicker { color: var(--accent); }
+.page-description, .muted { color: var(--muted); }
+/* Known header classes: appearance only; original layout is retained. */
+.site-header, .app-header, .topbar {
+  background-color: var(--bg);
+  background-image: none;
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: none;
+}
+/* Finding selectors apply only if present in the original template. */
+.widget, .finding-card, .finding-item, .filter-panel, .filters-panel {
+  background-color: var(--panel);
+  background-image: none;
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: none;
+}
+.widget-header, .finding-header, .finding-card-header {
+  background-color: var(--panel-alt);
+  border-color: var(--border);
+  color: var(--text);
+}
+.widget-critical { border-top-color: var(--critical); }
+.widget-high { border-top-color: var(--high); }
+.stat-number { color: var(--text); text-shadow: none; }
+.btn-primary {
+  background-color: var(--accent);
+  background-image: none;
+  border-color: var(--accent);
+  color: #000028;
+  box-shadow: none;
+}
+.btn-primary:hover {
+  background-color: #63e3e3;
+  border-color: #63e3e3;
+  color: #000028;
+}
+.btn-secondary {
+  background-color: transparent;
+  background-image: none;
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: none;
+}
+.btn-secondary:hover {
+  background-color: rgba(0, 204, 204, .12);
+  color: var(--accent);
+}
+.btn:disabled { opacity: .55; }
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.summary-item {
+  background-color: var(--panel-alt);
+  border-color: var(--border);
+  color: var(--text);
+}
+.summary-item:hover { border-color: var(--accent); color: var(--text); }
+.summary-dot.critical { background-color: var(--critical); }
+.summary-dot.high { background-color: var(--high); }
+.summary-dot.medium { background-color: var(--medium); }
+.summary-dot.low { background-color: var(--low); }
+.severity-pill.critical { color: var(--critical); background-color: transparent; border-color: var(--critical); }
+.severity-pill.high { color: var(--high); background-color: transparent; border-color: var(--high); }
+.severity-pill.medium { color: var(--medium); background-color: transparent; border-color: var(--medium); }
+.severity-pill.low { color: var(--low); background-color: transparent; border-color: var(--low); }
+.severity-pill.info { color: var(--muted); background-color: transparent; border-color: var(--muted); }
+.cvss-label { color: var(--muted); }
+.data-table th { background-color: var(--panel-alt); color: var(--muted); border-color: var(--border); }
+.data-table td { color: var(--text); border-color: var(--border); }
+.data-table tbody tr:hover { background-color: rgba(255, 255, 255, .04); }
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]), select, textarea {
+  background-color: #14142d;
+  color: var(--text);
+  border-color: #77778c;
+}
+input::placeholder, textarea::placeholder { color: var(--muted); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+#gmp-sync-status[data-state="running"] { color: var(--accent); }
+#gmp-sync-status[data-state="success"] { color: #86dfab; }
+#gmp-sync-status[data-state="error"] { color: var(--critical); }
+
+/* Geschlossenes Dropdown */
+select {
+    color-scheme: dark;
+    background-color: #14142d;
+    color: #f3f3f8;
+    border-color: #77778c;
+}
+
+/* Einträge im geöffneten Dropdown */
+select option,
+select optgroup {
+    background-color: #23233c;
+    color: #f3f3f8;
+}
+
+/* Ausgewählter Eintrag, sofern vom Browser unterstützt */
+select option:checked {
+    background-color: #00cccc;
+    color: #000028;
+}
+
+/* Dashboard update: Medium metric and chart fallback only. */
+.widget-medium { border-top: 2px solid var(--medium); }
+.dashboard-chart-fallback {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+.dashboard-chart-fallback[hidden], #severity-chart[hidden] { display: none; }
+.dashboard-chart-total {
+    color: var(--text);
+    font-size: 48px;
+    font-weight: bold;
+    line-height: 1.1;
+}
+.dashboard-chart-fallback p { max-width: 42ch; margin: 8px 0 0; }
+

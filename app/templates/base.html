@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}OpenVAS Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/siemens_ix_override.css') }}?v=2">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/task-copy.css') }}?v=1">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-container">
+            <div class="brand">
+                <div class="brand-icon">OV</div>
+                <div class="brand-text">
+                    <div class="brand-title">OpenVAS Dashboard</div>
+                    <div class="brand-subtitle">Security Console</div>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link">Dashboard</a>
+                <a href="/findings" class="nav-link">Findings</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</body>
+</html>
+

@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <p class="eyebrow">overview</p>
+    <h1>Findings</h1>
+    <p class="page-description">
+        Filter findings by severity, host or IP, and originating report or task.
+    </p>
+</div>
+
+<div class="panel filter-panel-small">
+    <div class="panel-header compact-panel-header">
+        <h3>Filters</h3>
+    </div>
+
+    <form method="get" action="/findings" class="filter-form compact-filter-form">
+        <div class="form-group">
+            <label for="severity">severity</label>
+            <select name="severity" id="severity" class="form-control">
+                <option value="" {% if not selected_severity %}selected{% endif %}>all</option>
+                <option value="critical" {% if selected_severity == "critical" %}selected{% endif %}>critical</option>
+                <option value="high" {% if selected_severity == "high" %}selected{% endif %}>high</option>
+                <option value="medium" {% if selected_severity == "medium" %}selected{% endif %}>medium</option>
+                <option value="low" {% if selected_severity == "low" %}selected{% endif %}>low</option>
+                <option value="log" {% if selected_severity == "log" %}selected{% endif %}>log</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="host_query">host or ip</label>
+            <input type="text" id="host_query" name="host_query" class="form-control"
+                   value="{{ host_query }}" placeholder="search host or ip">
+        </div>
+
+        <div class="form-group">
+            <label for="report_query">report or task</label>
+            <input type="text" id="report_query" name="report_query" class="form-control"
+                   value="{{ report_query }}" placeholder="search report id or task name">
+        </div>
+
+        <div class="form-group">
+            <label for="include_logs">log results</label>
+            <select name="include_logs" id="include_logs" class="form-control">
+                <option value="false" {% if not include_logs %}selected{% endif %}>hidden</option>
+                <option value="true" {% if include_logs %}selected{% endif %}>included</option>
+            </select>
+        </div>
+
+        <div class="form-actions compact-form-actions">
+            <button type="submit" class="btn btn-primary">apply filters</button>
+            <a href="/findings" class="btn btn-secondary">reset</a>
+        </div>
+    </form>
+</div>
+
+<div class="findings-list">
+    {% for finding, report in findings %}
+    <div class="finding-card">
+        <div class="finding-card-header">
+            <div class="severity-badge
+                {% if finding.severity >= 9 %}severity-critical
+                {% elif finding.severity >= 7 %}severity-high
+                {% elif finding.severity >= 4 %}severity-medium
+                {% else %}severity-low{% endif %}">
+                {% if finding.severity >= 9 %}Critical
+                {% elif finding.severity >= 7 %}High
+                {% elif finding.severity >= 4 %}Medium
+                {% else %}Low{% endif %}
+            </div>
+            <div class="finding-score">CVSS {{ "%.1f"|format(finding.severity) }}</div>
+        </div>
+
+        <h2 class="finding-title">{{ finding.title }}</h2>
+        <p class="finding-summary">{{ finding.summary or "No summary available." }}</p>
+
+        <div class="finding-meta-grid">
+            <div class="meta-box task-meta-box">
+                <span class="meta-label">scan task</span>
+                <span class="meta-value task-copy-row">
+                    <span class="task-copy-name">{{ report.task_name or "N/A" }}</span>
+                    <button
+                        type="button"
+                        class="task-copy-button"
+                        data-task-id="{{ report.task_id or '' }}"
+                        aria-label="Copy task ID"
+                        title="{% if report.task_id %}Copy task ID{% else %}No task ID available{% endif %}"
+                        {% if not report.task_id %}disabled{% endif %}
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true" focusable="false">
+                            <rect x="8" y="8" width="12" height="12" rx="1.5"></rect>
+                            <path d="M16 8V4H4v12h4"></path>
+                        </svg>
+                    </button>
+                </span>
+                <span class="task-copy-status" role="status" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <div class="meta-box">
+                <span class="meta-label">report id</span>
+                <span class="meta-value">{{ report.report_id }}</span>
+            </div>
+            <div class="meta-box">
+                <span class="meta-label">host</span>
+                <span class="meta-value">{{ finding.host }}</span>
+            </div>
+            <div class="meta-box">
+                <span class="meta-label">port</span>
+                <span class="meta-value">{{ finding.port }}</span>
+            </div>
+            <div class="meta-box">
+                <span class="meta-label">threat</span>
+                <span class="meta-value">{{ finding.threat or "N/A" }}</span>
+            </div>
+            <div class="meta-box">
+                <span class="meta-label">qod</span>
+                <span class="meta-value">
+                    {% if finding.qod is not none %}{{ "%.1f"|format(finding.qod) }}%{% else %}N/A{% endif %}
+                </span>
+            </div>
+            <div class="meta-box meta-box-wide">
+                <span class="meta-label">solution</span>
+                <span class="meta-value">{{ finding.solution or "No solution available." }}</span>
+            </div>
+            <div class="meta-box meta-box-wide">
+                <span class="meta-label">cves</span>
+                <span class="meta-value">{{ finding.cves or "No CVE information available." }}</span>
+            </div>
+            <div class="meta-box">
+                <span class="meta-label">nvt oid</span>
+                <span class="meta-value">{{ finding.nvt_oid }}</span>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="panel empty-state">
+        <h3>No findings found</h3>
+        <p>No findings match the current filter settings.</p>
+    </div>
+    {% endfor %}
+</div>
+<script src="{{ url_for('static', path='/js/findings.js') }}?v=1" defer></script>
+{% endblock %}
+

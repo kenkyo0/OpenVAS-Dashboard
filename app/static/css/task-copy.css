@@ -1,0 +1,36 @@
+/* Scoped to the task-name/copy control only. Existing page layout unchanged. */
+.task-meta-box .task-copy-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+.task-copy-name { min-width: 0; overflow-wrap: anywhere; }
+.task-copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    margin: 0;
+    border: 1px solid var(--accent, #00cccc);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--accent, #00cccc);
+    cursor: pointer;
+}
+.task-copy-button svg { display: block; pointer-events: none; }
+.task-copy-button:hover:not(:disabled) { background: rgba(0, 204, 204, .12); }
+.task-copy-button:focus-visible {
+    outline: 2px solid var(--accent, #00cccc);
+    outline-offset: 3px;
+}
+.task-copy-button:disabled { opacity: .45; cursor: not-allowed; }
+.task-copy-status { display: block; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.task-copy-status:empty { display: none; }
+.task-copy-status:not(:empty) { margin-top: 5px; }
+.task-copy-status[data-state="success"] { color: #86dfab; }
+.task-copy-status[data-state="error"] { color: var(--critical, #ff7280); }
+
